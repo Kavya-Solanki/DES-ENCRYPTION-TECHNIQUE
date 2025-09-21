@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DES Tool</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+    }
+    .tool-container {
+      width: 90%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-size: 1rem;
+      outline: none;
+    }
+    button {
+      background: #fff;
+      color: #333;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 20px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #333;
+      color: #fff;
+    }
+    .output {
+      background: rgba(0,0,0,0.2);
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 15px;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="tool-container">
+    <h2>DES Encryption & Decryption Tool</h2>
+    <textarea id="inputText" rows="4" placeholder="Enter text here..."></textarea>
+    <input type="text" id="secretKey" placeholder="Enter secret key">
+    <div>
+      <button onclick="encryptText()">Encrypt</button>
+      <button onclick="decryptText()">Decrypt</button>
+    </div>
+    <div class="output">
+      <h3>Result:</h3>
+      <p id="resultText"></p>
+    </div>
+    <a href="index.html" style="color:#fff; display:block; margin-top:15px;">⬅ Back to Home</a>
+  </div>
+
+  <script>
+    function encryptText() {
+      let text = document.getElementById("inputText").value;
+      let key = document.getElementById("secretKey").value;
+      if (!text || !key) {
+        alert("Please enter text and a key!");
+        return;
+      }
+      let encrypted = CryptoJS.DES.encrypt(text, key).toString();
+      document.getElementById("resultText").innerText = encrypted;
+    }
+
+    function decryptText() {
+      let text = document.getElementById("inputText").value;
+      let key = document.getElementById("secretKey").value;
+      if (!text || !key) {
+        alert("Please enter text and a key!");
+        return;
+      }
+      try {
+        let decrypted = CryptoJS.DES.decrypt(text, key);
+        let plaintext = decrypted.toString(CryptoJS.enc.Utf8);
+        document.getElementById("resultText").innerText = plaintext || "Invalid Cipher/Key!";
+      } catch (e) {
+        document.getElementById("resultText").innerText = "Decryption failed!";
+      }
+    }
+  </script>
+</body>
+</html>
